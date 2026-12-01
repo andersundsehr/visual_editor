@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
   <title>Backend login required</title>
-  <style>
+  <style nonce="{nonce}">
     :root{
       --bg: #0b1020;
       --card: rgba(255,255,255,.08);
@@ -237,6 +237,10 @@
       font-family: var(--mono);
       opacity: .92;
     }
+
+    .hint--spaced{ margin-bottom: 10px; }
+    .hint--last{ margin: 0; }
+    .tips{ margin-bottom: 8px; }
   </style>
 </head>
 
@@ -253,7 +257,7 @@
       <div>
         <h1>You’re not logged in on this domain</h1>
         <div class="sub">
-          To use the visual editor, you need an active TYPO3 backend session for <span class="domain" id="domain">this site</span>.
+          To use the visual editor, you need an active TYPO3 backend session for <span class="domain">{host}</span>.
         </div>
       </div>
     </header>
@@ -280,26 +284,26 @@
             Go to login
           </a>
 
-          <button class="btn" type="button" onclick="window.location.reload()">
+          <a class="btn" href="{reloadUrl}">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M20 12a8 8 0 1 1-2.2-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               <path d="M20 4v6h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
             Reload
-          </button>
+          </a>
         </div>
       </div>
 
       <aside class="panel" aria-label="Multisite note">
         <h2>Using multiple domains?</h2>
-        <p class="hint" style="margin-bottom:10px">
+        <p class="hint hint--spaced">
           You can skip the “login per domain” dance by using
           <a href="https://extensions.typo3.org/extension/multisite_belogin" target="_blank" rel="noopener noreferrer">
             EXT:multisite_belogin
           </a>
           (cross site/domain backend login).
         </p>
-        <p class="hint" style="margin:0">
+        <p class="hint hint--last">
           It’s especially handy when editors use backend tools in the frontend (preview / editing overlays) across domains.
         </p>
       </aside>
@@ -317,7 +321,7 @@
       <details>
         <summary>Troubleshooting tips</summary>
         <div class="details-body">
-          <div style="margin-bottom:8px">
+          <div class="tips">
             • Clear browser cookies/cache for this site and try again (old cookies can block a fresh login).<br/>
             • Try another browser or a private window to rule out cookie conflicts.<br/>
             • Ensure the backend login is done via <strong>HTTPS</strong> on the correct domain.
@@ -341,20 +345,10 @@
       <div>
         Not your session? Use another browser profile, or log out in the backend and log in again.
       </div>
-      <div class="domain" id="domain2"></div>
+      <div class="domain">Domain: {host}</div>
     </footer>
   </div>
 </main>
 
-<script>
-  (function () {
-    // Show current hostname in a friendly way (no backend logic, just UI polish).
-    var host = window.location.hostname || "this site";
-    var el1 = document.getElementById("domain");
-    var el2 = document.getElementById("domain2");
-    if (el1) el1.textContent = host;
-    if (el2) el2.textContent = "Domain: " + host;
-  })();
-</script>
 </body>
 </html>

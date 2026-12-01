@@ -20,6 +20,7 @@ use TYPO3\CMS\Core\Http\ImmediateResponseException;
 use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Page\Event\ResolveVirtualJavaScriptImportEvent;
 use TYPO3\CMS\Core\Page\PageRenderer;
+use TYPO3\CMS\Core\Security\Nonce;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
@@ -81,6 +82,7 @@ readonly class EditModeMiddleware implements MiddlewareInterface
 
         if (!$user->isLoggedIn()) {
             $loginUrl = $this->uriBuilder->buildUriFromRoute('login', [], UriBuilder::ABSOLUTE_URL)->__toString();
+            $nonce = Nonce::create();
             $view = $this->viewFactory
                 ->create(
                     new ViewFactoryData(
@@ -88,8 +90,19 @@ readonly class EditModeMiddleware implements MiddlewareInterface
                         request: $request,
                     ),
                 )
-                ->assign('loginUrl', $loginUrl);
-            throw new ImmediateResponseException(new HtmlResponse($view->render(), 401), 3476089111);
+                ->assignMultiple([
+                    'loginUrl' => $loginUrl,
+                    'reloadUrl' => (string)$request->getUri(),
+                    'host' => $request->getUri()->getHost(),
+                    'nonce' => $nonce->b64,
+                ]);
+            // The page has only an inline style sheet. No frame-ancestors: the page is shown in the iframe of the
+            // backend module, also for sites on other domains than the backend.
+            $contentSecurityPolicy = "default-src 'none'; style-src 'nonce-" . $nonce->b64 . "'; base-uri 'none'; form-action 'none'";
+            throw new ImmediateResponseException(
+                new HtmlResponse($view->render(), 401, ['Content-Security-Policy' => $contentSecurityPolicy]),
+                3476089111,
+            );
         }
 
         $beUser = $GLOBALS['BE_USER'] ?? null;
