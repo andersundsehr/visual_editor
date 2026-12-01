@@ -21,6 +21,7 @@ use TYPO3\CMS\Core\Information\Typo3Version;
 use TYPO3\CMS\Core\Page\Event\ResolveVirtualJavaScriptImportEvent;
 use TYPO3\CMS\Core\Page\PageRenderer;
 use TYPO3\CMS\Core\Security\Nonce;
+use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\View\ViewFactoryData;
 use TYPO3\CMS\Core\View\ViewFactoryInterface;
@@ -95,6 +96,7 @@ readonly class EditModeMiddleware implements MiddlewareInterface
                     'reloadUrl' => (string)$request->getUri(),
                     'host' => $request->getUri()->getHost(),
                     'nonce' => $nonce->b64,
+                    'languageCode' => $this->getLanguageCode($request),
                 ]);
             // The page has only an inline style sheet. No frame-ancestors: the page is shown in the iframe of the
             // backend module, also for sites on other domains than the backend.
@@ -111,6 +113,16 @@ readonly class EditModeMiddleware implements MiddlewareInterface
         }
 
         return true;
+    }
+
+    private function getLanguageCode(ServerRequestInterface $request): string
+    {
+        $language = $request->getAttribute('language');
+        if (!$language instanceof SiteLanguage) {
+            return 'en';
+        }
+
+        return $language->getLocale()->getLanguageCode();
     }
 
     private function handleEdit(ServerRequestInterface $request, RequestHandlerInterface $handler): ResponseInterface

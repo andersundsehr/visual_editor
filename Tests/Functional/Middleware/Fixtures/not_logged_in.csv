@@ -1,3 +1,4 @@
 "pages"
 ,"uid","pid","title","doktype","is_siteroot","deleted","hidden","perms_everybody","slug","sys_language_uid","l10n_parent"
 ,1,0,"Root",1,1,0,0,15,"/",0,0
+,2,0,"Root DE",1,1,0,0,15,"/",1,1

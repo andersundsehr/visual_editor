@@ -121,6 +121,96 @@
             <trans-unit id="frontend.editImageButton">
                 <target>Bild bearbeiten</target>
             </trans-unit>
+            <trans-unit id="notLoggedIn.title">
+                <target>Backend-Anmeldung erforderlich</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.heading">
+                <target>Sie sind auf dieser Domain nicht angemeldet</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.session.before">
+                <target>Für den Visual Editor brauchen Sie eine aktive Sitzung im TYPO3-Backend für</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.session.after">
+                <target>.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.hint">
+                <target>Öffnen Sie die Backend-Anmeldung in einem neuen Tab, melden Sie sich an, kommen Sie dann zurück und laden Sie diese Seite neu.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.steps">
+                <target>Schritte</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step1">
+                <target>Klicken Sie auf</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step2">
+                <target>Melden Sie sich im TYPO3-Backend an (HTTPS empfohlen)</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step3">
+                <target>Kommen Sie hierher zurück und klicken Sie auf</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.goToLogin">
+                <target>Zur Anmeldung</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.reload">
+                <target>Neu laden</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.label">
+                <target>Hinweis zu mehreren Domains</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.heading">
+                <target>Mehrere Domains?</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.before">
+                <target>Die Anmeldung auf jeder einzelnen Domain können Sie sich mit</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.after">
+                <target>sparen (Backend-Anmeldung über Sites und Domains hinweg).</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.usage">
+                <target>Das ist besonders praktisch, wenn Redakteure Backend-Werkzeuge im Frontend (Vorschau, Bearbeitung) über mehrere Domains hinweg nutzen.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.help">
+                <target>Hilfe und Fehlerbehebung</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.why.summary">
+                <target>Warum sehe ich diese Seite?</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.why.body">
+                <target>Die Backend-Anmeldung steht in einem Cookie des Browsers. Sind Sie auf einer anderen Domain angemeldet (oder mit einem anderen Protokoll, etwa HTTP statt HTTPS), fehlt dieser Domain das Cookie – der Visual Editor kann Ihre Sitzung dann nicht prüfen.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.summary">
+                <target>Tipps zur Fehlerbehebung</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.cookies">
+                <target>Löschen Sie Cookies und Cache des Browsers für diese Website und versuchen Sie es erneut (alte Cookies können eine neue Anmeldung verhindern).</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.browser">
+                <target>Versuchen Sie es mit einem anderen Browser oder einem privaten Fenster, um Konflikte mit Cookies auszuschließen.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.https.before">
+                <target>Melden Sie sich per</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.https.after">
+                <target>auf der richtigen Domain im Backend an.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.server">
+                <target>Landen Sie weiterhin auf der Anmeldeseite oder bleibt die Sitzung nicht erhalten, liegt es oft an der Konfiguration der Cookies oder am Caching auf dem Server.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.summary">
+                <target>Hinweise für Admins zu EXT:multisite_belogin</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.before">
+                <target>Die Extension ist für die Backend-Anmeldung über Sites und Domains hinweg gedacht. Typische Voraussetzungen: SameSite der Cookies passend setzen (oft</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.after">
+                <target>), vollständige Domainnamen (FQDN) als Basis der Sites und die Anmeldung per HTTPS.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.footer">
+                <target>Nicht Ihre Sitzung? Nutzen Sie ein anderes Browserprofil, oder melden Sie sich im Backend ab und wieder an.</target>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.domain">
+                <target>Domain: %s</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -1,10 +1,10 @@
-<!doctype html>
-<html lang="en">
+<f:variable name="ll" value="LLL:EXT:visual_editor/Resources/Private/Language/locallang.xlf:notLoggedIn." /><!doctype html>
+<html lang="{languageCode}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Backend login required</title>
+  <title><f:translate key="{ll}title" /></title>
   <style nonce="{nonce}">
     :root{
       --bg: #0b1020;
@@ -246,7 +246,7 @@
 
 <body>
 <main>
-  <div class="wrap" role="region" aria-label="Backend login required">
+  <div class="wrap" role="region" aria-label="{f:translate(key: '{ll}title')}">
     <header>
       <div class="badge" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none">
@@ -255,9 +255,9 @@
         </svg>
       </div>
       <div>
-        <h1>You’re not logged in on this domain</h1>
+        <h1><f:translate key="{ll}heading" /></h1>
         <div class="sub">
-          To use the visual editor, you need an active TYPO3 backend session for <span class="domain">{host}</span>.
+          <f:translate key="{ll}session.before" /> <span class="domain">{host}</span><f:translate key="{ll}session.after" />
         </div>
       </div>
     </header>
@@ -265,13 +265,13 @@
     <section class="grid">
       <div>
         <p class="hint">
-          Open the backend login in a new tab, sign in, then come back and reload this page.
+          <f:translate key="{ll}hint" />
         </p>
 
-        <div class="steps" aria-label="Steps">
-          <div><strong>1)</strong> Click <span class="code">Go to login</span></div>
-          <div><strong>2)</strong> Log in to the TYPO3 backend (HTTPS recommended)</div>
-          <div><strong>3)</strong> Return here and click <span class="code">Reload</span></div>
+        <div class="steps" aria-label="{f:translate(key: '{ll}steps')}">
+          <div><strong>1)</strong> <f:translate key="{ll}step1" /> <span class="code"><f:translate key="{ll}goToLogin" /></span></div>
+          <div><strong>2)</strong> <f:translate key="{ll}step2" /></div>
+          <div><strong>3)</strong> <f:translate key="{ll}step3" /> <span class="code"><f:translate key="{ll}reload" /></span></div>
         </div>
 
         <div class="actions">
@@ -281,7 +281,7 @@
               <path d="M21 3 10 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               <path d="M20 14v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
-            Go to login
+            <f:translate key="{ll}goToLogin" />
           </a>
 
           <a class="btn" href="{reloadUrl}">
@@ -289,63 +289,59 @@
               <path d="M20 12a8 8 0 1 1-2.2-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
               <path d="M20 4v6h-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
-            Reload
+            <f:translate key="{ll}reload" />
           </a>
         </div>
       </div>
 
-      <aside class="panel" aria-label="Multisite note">
-        <h2>Using multiple domains?</h2>
+      <aside class="panel" aria-label="{f:translate(key: '{ll}multisite.label')}">
+        <h2><f:translate key="{ll}multisite.heading" /></h2>
         <p class="hint hint--spaced">
-          You can skip the “login per domain” dance by using
-          <a href="https://extensions.typo3.org/extension/multisite_belogin" target="_blank" rel="noopener noreferrer">
-            EXT:multisite_belogin
-          </a>
-          (cross site/domain backend login).
+          <f:translate key="{ll}multisite.before" />
+          <a href="https://extensions.typo3.org/extension/multisite_belogin" target="_blank" rel="noopener noreferrer">EXT:multisite_belogin</a>
+          <f:translate key="{ll}multisite.after" />
         </p>
         <p class="hint hint--last">
-          It’s especially handy when editors use backend tools in the frontend (preview / editing overlays) across domains.
+          <f:translate key="{ll}multisite.usage" />
         </p>
       </aside>
     </section>
 
-    <section aria-label="Help and troubleshooting">
+    <section aria-label="{f:translate(key: '{ll}help')}">
       <details>
-        <summary>Why am I seeing this?</summary>
+        <summary><f:translate key="{ll}why.summary" /></summary>
         <div class="details-body">
-          Backend login is stored in browser cookies. If you’re logged in on a different domain (or a different protocol like HTTP vs HTTPS),
-          this domain may not have the cookie it needs—so the visual editor can’t verify your session.
+          <f:translate key="{ll}why.body" />
         </div>
       </details>
 
       <details>
-        <summary>Troubleshooting tips</summary>
+        <summary><f:translate key="{ll}tips.summary" /></summary>
         <div class="details-body">
           <div class="tips">
-            • Clear browser cookies/cache for this site and try again (old cookies can block a fresh login).<br/>
-            • Try another browser or a private window to rule out cookie conflicts.<br/>
-            • Ensure the backend login is done via <strong>HTTPS</strong> on the correct domain.
+            • <f:translate key="{ll}tips.cookies" /><br/>
+            • <f:translate key="{ll}tips.browser" /><br/>
+            • <f:translate key="{ll}tips.https.before" /> <strong>HTTPS</strong> <f:translate key="{ll}tips.https.after" />
           </div>
           <div>
-            If you still bounce back to the login page or sessions don’t stick, the issue is often cookie configuration or caching on the server side.
+            <f:translate key="{ll}tips.server" />
           </div>
         </div>
       </details>
 
       <details>
-        <summary>Admin notes for EXT:multisite_belogin</summary>
+        <summary><f:translate key="{ll}admin.summary" /></summary>
         <div class="details-body">
-          The extension is intended for cross site/domain backend login. Typical requirements include setting cookie SameSite appropriately
-          (often <span class="code">cookieSameSite = none</span>), using full qualified domain names (FQDN) for site bases, and logging in via HTTPS.
+          <f:translate key="{ll}admin.before" /> <span class="code">cookieSameSite = none</span><f:translate key="{ll}admin.after" />
         </div>
       </details>
     </section>
 
     <footer>
       <div>
-        Not your session? Use another browser profile, or log out in the backend and log in again.
+        <f:translate key="{ll}footer" />
       </div>
-      <div class="domain">Domain: {host}</div>
+      <div class="domain"><f:translate key="{ll}domain" arguments="{0: host}" /></div>
     </footer>
   </div>
 </main>
