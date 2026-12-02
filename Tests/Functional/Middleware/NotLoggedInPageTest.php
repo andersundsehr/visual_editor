@@ -13,6 +13,10 @@ use function preg_match;
 
 final class NotLoggedInPageTest extends FunctionalTestCase
 {
+    protected array $coreExtensionsToLoad = [
+        'rte_ckeditor',
+    ];
+
     protected array $testExtensionsToLoad = [
         'typo3conf/ext/visual_editor',
     ];
