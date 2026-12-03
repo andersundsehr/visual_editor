@@ -151,6 +151,96 @@
             <trans-unit id="frontend.editImageButton">
                 <source>Edit Image</source>
             </trans-unit>
+            <trans-unit id="notLoggedIn.title">
+                <source>Backend login required</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.heading">
+                <source>You’re not logged in on this domain</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.session.before">
+                <source>To use the visual editor, you need an active TYPO3 backend session for</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.session.after">
+                <source>.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.hint">
+                <source>Open the backend login in a new tab, sign in, then come back and reload this page.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.steps">
+                <source>Steps</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step1">
+                <source>Click</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step2">
+                <source>Log in to the TYPO3 backend (HTTPS recommended)</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.step3">
+                <source>Return here and click</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.goToLogin">
+                <source>Go to login</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.reload">
+                <source>Reload</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.label">
+                <source>Multisite note</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.heading">
+                <source>Using multiple domains?</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.before">
+                <source>You can skip the “login per domain” dance by using</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.after">
+                <source>(cross site/domain backend login).</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.multisite.usage">
+                <source>It’s especially handy when editors use backend tools in the frontend (preview / editing overlays) across domains.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.help">
+                <source>Help and troubleshooting</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.why.summary">
+                <source>Why am I seeing this?</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.why.body">
+                <source>Backend login is stored in browser cookies. If you’re logged in on a different domain (or a different protocol like HTTP vs HTTPS), this domain may not have the cookie it needs—so the visual editor can’t verify your session.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.summary">
+                <source>Troubleshooting tips</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.cookies">
+                <source>Clear browser cookies/cache for this site and try again (old cookies can block a fresh login).</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.browser">
+                <source>Try another browser or a private window to rule out cookie conflicts.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.https.before">
+                <source>Ensure the backend login is done via</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.https.after">
+                <source>on the correct domain.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.tips.server">
+                <source>If you still bounce back to the login page or sessions don’t stick, the issue is often cookie configuration or caching on the server side.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.summary">
+                <source>Admin notes for EXT:multisite_belogin</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.before">
+                <source>The extension is intended for cross site/domain backend login. Typical requirements include setting cookie SameSite appropriately (often</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.admin.after">
+                <source>), using full qualified domain names (FQDN) for site bases, and logging in via HTTPS.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.footer">
+                <source>Not your session? Use another browser profile, or log out in the backend and log in again.</source>
+            </trans-unit>
+            <trans-unit id="notLoggedIn.domain">
+                <source>Domain: %s</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>
